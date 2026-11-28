@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths Daily">
+<title>Maths Daily</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff7e8;color:#27264a;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{max-width:620px;margin:0 auto;min-height:100%;padding:14px 16px 20px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px;box-shadow:0 1px 0 #eadfc8}
+.gear{background:transparent;font-size:24px;opacity:.35;padding:6px 10px}
+.hero{text-align:center;margin:18px 0 10px}
+.hero h1{font-size:34px;margin:6px 0}
+.hero p{margin:4px 0;font-size:19px;color:#5b5a80}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.dot{width:30px;height:30px;border-radius:50%;background:#efe3c8;display:grid;place-items:center;font-size:17px}
+.dot.on{background:#ffc83d}
+.big{display:block;width:100%;background:#5b5bd6;color:#fff;font-weight:800;font-size:28px;padding:22px;border-radius:22px;box-shadow:0 5px 0 #4343a8;margin-top:14px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #4343a8}
+.big.green{background:#2fa36b;box-shadow:0 5px 0 #217a50}
+.big.green:active{box-shadow:0 2px 0 #217a50}
+.small{background:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px;box-shadow:0 1px 0 #eadfc8}
+.small.danger{color:#c0392b}
+.card{background:#fff;border-radius:26px;padding:16px;text-align:center;box-shadow:0 2px 0 #eadfc8;margin:10px 0}
+.vq{display:inline-block;text-align:right;font:800 clamp(36px,min(12vw,9.5vh),76px)/1.1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;min-width:3.4em}
+.vq .row{display:block}
+.vq .op{float:left;color:#5b5bd6;margin-right:.3em}
+.vq .line{border-top:6px solid #27264a;margin:4px 0 2px}
+.vq .ans{display:block;min-height:1.12em;color:#2fa36b}
+.cur::after{content:"";display:inline-block;width:3px;height:.9em;background:#5b5bd6;vertical-align:-.1em;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.word{font-size:clamp(24px,5.4vw,32px);font-weight:700;line-height:1.35;margin:6px 4px 12px}
+.wans{font:800 clamp(52px,12vw,70px)/1.2 ui-monospace,Menlo,monospace;color:#2fa36b;min-height:1.25em;border-bottom:6px solid #27264a;display:inline-block;min-width:2.4em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:10px}
+.k{background:#fff;border-radius:20px;font-weight:800;font-size:clamp(30px,7vw,42px);height:clamp(46px,9vh,92px);box-shadow:0 4px 0 #e3d5b6}
+.k:active{transform:translateY(3px);box-shadow:0 1px 0 #e3d5b6}
+.k.go{background:#2fa36b;color:#fff;box-shadow:0 4px 0 #217a50;font-size:clamp(22px,5vw,30px)}
+.k.del{background:#ffe3e0;box-shadow:0 4px 0 #f1c3be}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.bar{height:12px;background:#efe3c8;border-radius:99px;overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:#5b5bd6;border-radius:99px;transition:width .3s}
+.msg{text-align:center;margin:auto 0;padding:10px}
+.msg .emoji{font-size:84px}
+.msg h2{font-size:34px;margin:8px 0}
+.msg p{font-size:20px;color:#5b5a80;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;text-align:left;border-bottom:1px solid #eadfc8}
+th{color:#7b7a9e;font-weight:700}
+.panel{background:#fff;border-radius:20px;padding:14px;margin:10px 0}
+.panel h3{margin:0 0 8px;font-size:18px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-size:16px}
+input[type=number],select,textarea{font:inherit;font-size:17px;padding:8px 10px;border:2px solid #eadfc8;border-radius:10px;background:#fffdf8;color:#27264a;-webkit-user-select:text;user-select:text}
+input[type=number]{width:84px}
+select{max-width:100%}
+textarea{width:100%;height:90px;font-size:12px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:14px;color:#7b7a9e;margin:6px 0}
+.good{color:#2fa36b;font-weight:700}.bad{color:#c0392b;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- constants ---------- */
+const KEY = "maths-daily-v1";
+const LEVELS = [null,
+  "Add: 2-digit + 1-digit, no carrying",
+  "Add: 2-digit + 2-digit, no carrying",
+  "Add with carrying",
+  "Subtract, no borrowing",
+  "Subtract with borrowing",
+  "Mixed add and subtract (carrying / borrowing)",
+  "Word problems (add and subtract)",
+  "3-digit + 2-digit, with carrying (like B87)",
+  "3-digit + 3-digit, with carrying",
+  "3-digit subtract, with borrowing"];
+const MAXL = LEVELS.length - 1;
+const NAMES = ["Aoife","Liam","Sara","Ravi","Mia","Noah","Anya","Ben"];
+const THINGS = ["stickers","marbles","apples","books","stars","pencils","shells","cards"];
+
+/* ---------- state ---------- */
+const defaults = () => ({ v:1, level:8, up:0, down:0, updatedAt:0,
+  settings:{ q:8, sheets:10, targetMin:5, accPct:85, promoteDays:2, demoteDays:2 }, days:{} });
+function normalize(r){
+  const d = defaults();
+  if (!r || typeof r !== "object") return d;
+  const s = Object.assign({}, d.settings, r.settings || {});
+  return { v:1, level:clamp(+r.level||3,1,MAXL), up:+r.up||0, down:+r.down||0,
+    updatedAt:+r.updatedAt||0, settings:s, days:(r.days && typeof r.days==="object")?r.days:{} };
+}
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+let state;
+try { state = normalize(JSON.parse(localStorage.getItem(KEY))); } catch(e){ state = defaults(); }
+
+/* ---------- saving (this iPad + signed-in account) ---------- */
+let db = null, syncNote = "Saved on this iPad only", writing = false, dirty = false;
+function prune(s){
+  const c = JSON.parse(JSON.stringify(s));
+  const keys = Object.keys(c.days).sort();
+  keys.slice(0, Math.max(0, keys.length - 45)).forEach(k => { delete c.days[k].sheets; });
+  return c;
+}
+async function pushDb(){
+  if (!db) return;
+  if (writing){ dirty = true; return; }
+  writing = true;
+  try { await db.doc("progress/state").set(prune(state)); syncNote = "Synced to your account"; }
+  catch(e){ syncNote = "Could not sync (still saved on this iPad)"; }
+  writing = false;
+  if (dirty){ dirty = false; pushDb(); }
+}
+function save(){
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  pushDb();
+}
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    const d = await claude.use("db");
+    if (!d) return;
+    db = d;
+    const snap = await d.doc("progress/state").get();
+    if (snap.exists){
+      const r = snap.data();
+      if (r && r.updatedAt > state.updatedAt){
+        state = normalize(r);
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+        if (screen === "home") render();
+      } else if (r && r.updatedAt < state.updatedAt) pushDb();
+    } else if (state.updatedAt) pushDb();
+    syncNote = "Synced to your account";
+  } catch(e){}
+})();
+
+/* ---------- question generators ---------- */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const carry  = (a,b) => (a%10)+(b%10) >= 10;
+const borrow = (a,b) => (a%10) < (b%10);
+function V(op,a,b){ return { k:"v", op, a, b, ans: op==="+" ? a+b : a-b, key:op+a+","+b }; }
+const G = {
+  1(){ for(;;){ const a=rnd(10,89), b=rnd(1,9); if(!carry(a,b)) return V("+",a,b); } },
+  2(){ for(;;){ const a=rnd(11,88), b=rnd(11,88); if(!carry(a,b) && a+b<100) return V("+",a,b); } },
+  3(){ for(;;){ const a=rnd(11,89), b=rnd(2,89); if(carry(a,b) && a+b<100) return V("+",a,b); } },
+  4(){ for(;;){ const a=rnd(11,99), b=rnd(1,Math.min(a-1,89)); if(!borrow(a,b)) return V("-",a,b); } },
+  5(){ for(;;){ const a=rnd(21,99), b=rnd(2,a-1); if(borrow(a,b)) return V("-",a,b); } },
+  6(){ return Math.random()<0.5 ? G[3]() : G[5](); },
+  7(){
+    const n = NAMES[rnd(0,NAMES.length-1)], t = THINGS[rnd(0,THINGS.length-1)];
+    if (Math.random()<0.5){
+      const a=rnd(11,70), b=rnd(5,99-a);
+      const T=[`${n} has ${a} ${t}. Then ${n} gets ${b} more. How many ${t} now?`,
+               `There are ${a} ${t} in a box and ${b} in a bag. How many ${t} in all?`];
+      return { k:"w", text:T[rnd(0,1)], ans:a+b, key:"w+"+a+","+b };
+    } else {
+      const a=rnd(21,99), b=rnd(5,a-5);
+      const T=[`${n} has ${a} ${t}. ${n} gives away ${b}. How many ${t} are left?`,
+               `There are ${a} ${t}. ${b} are put away. How many ${t} are still out?`];
+      return { k:"w", text:T[rnd(0,1)], ans:a-b, key:"w-"+a+","+b };
+    }
+  },
+  8(){ for(;;){ const a=rnd(200,899), b=rnd(30,99); if(carry(a,b) && a+b<1000) return V("+",a,b); } },
+  9(){ for(;;){ const a=rnd(120,799), b=rnd(120,Math.min(899,999-a));
+        if(a+b<1000 && (carry(a,b) || (a%100)+(b%100)>=100)) return V("+",a,b); } },
+  10(){ for(;;){ const a=rnd(120,999), b=rnd(11,a-11);
+        if(borrow(a,b) || (a%100)<(b%100)) return V("-",a,b); } }
+};
+function makeSheet(level,n){
+  const out=[], seen=new Set();
+  let guard=0;
+  while(out.length<n){
+    const q = G[level]();
+    if (seen.has(q.key) && guard++<60) continue;
+    seen.add(q.key); out.push(q);
+  }
+  return out;
+}
+
+/* ---------- helpers ---------- */
+const $app = document.getElementById("app");
+const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtT = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function dayRec(){
+  const t = todayStr();
+  if (!state.days[t]) state.days[t] = { level:state.level, sheets:[], done:false, result:null };
+  return state.days[t];
+}
+function dayStats(d){
+  const sh = d.sheets || [];
+  const c = sh.reduce((a,s)=>a+s.c,0), t = sh.reduce((a,s)=>a+s.t,0), sec = sh.reduce((a,s)=>a+s.s,0);
+  return { c, t, sec, acc: t ? c/t : 0, n: sh.length };
+}
+let timer = null;
+function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+
+/* ---------- session ---------- */
+let screen = "home";
+let S = null;       /* current sheet */
+let cur = "";
+
+function startSheet(){
+  const d = dayRec();
+  S = { qs: makeSheet(state.level, state.settings.q), i:0, first:[], phase:"main", fix:[], t0: Date.now(), sec:0, num: d.sheets.length+1 };
+  cur = "";
+  screen = "sheet"; render();
+  stopTimer();
+  timer = setInterval(() => {
+    const el = document.getElementById("tm");
+    if (el && S && S.phase==="main") el.textContent = fmtT(Math.round((Date.now()-S.t0)/1000));
+  }, 1000);
+}
+function curQ(){ return S.phase==="main" ? S.qs[S.i] : S.qs[S.fix[0]]; }
+function setAns(){
+  const q = curQ();
+  const el = document.getElementById(q.k==="v" ? "ans" : "wans");
+  if (el){ el.textContent = cur; el.classList.add("cur"); }
+}
+function press(k){
+  if (screen !== "sheet" || !S) return;
+  if (k === "del"){ cur = cur.slice(0,-1); setAns(); return; }
+  if (k === "go"){ submit(); return; }
+  if (cur.length < 4){ cur += k; setAns(); }
+}
+function submit(){
+  if (cur === "") return;
+  const q = curQ(), ok = (+cur === q.ans);
+  if (S.phase === "main"){
+    S.first[S.i] = ok;
+    S.i++; cur = "";
+    if (S.i >= S.qs.length){
+      S.sec = Math.round((Date.now()-S.t0)/1000);
+      stopTimer();
+      S.fix = S.first.map((v,i)=>v?-1:i).filter(i=>i>=0);
+      if (S.fix.length){ S.phase = "fix"; screen = "fixintro"; }
+      else finishSheet();
+    }
+    render();
+  } else {
+    if (ok){ S.fix.shift(); cur = ""; if (!S.fix.length){ finishSheet(); } render(); }
+    else {
+      cur = "";
+      const card = document.getElementById("card");
+      if (card){ card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
+      setAns();
+    }
+  }
+}
+function finishSheet(){
+  const d = dayRec();
+  const c = S.first.filter(Boolean).length;
+  d.sheets.push({ n:S.num, c, t:S.qs.length, s:S.sec });
+  d.level = d.level || state.level;
+  const total = state.settings.sheets;
+  if (d.sheets.length >= total && !d.done) evaluateDay(d);
+  save();
+  screen = "sheetdone";
+}
+function evaluateDay(d){
+  const st = dayStats(d), s = state.settings;
+  const targetSec = s.targetMin*60*d.sheets.length;
+  const accOK = st.acc*100 >= s.accPct, timeOK = st.sec <= targetSec;
+  let verdict = "stay", before = state.level;
+  if (accOK && timeOK){ state.up++; state.down = 0; }
+  else if (st.acc < 0.8){ state.down++; state.up = 0; }
+  else { state.up = 0; state.down = 0; }
+  if (state.up >= s.promoteDays && state.level < MAXL){ state.level++; state.up = 0; verdict = "up"; }
+  else if (state.down >= s.demoteDays && state.level > 1){ state.level--; state.down = 0; verdict = "down"; }
+  d.done = true;
+  d.result = { acc:Math.round(st.acc*100), sec:st.sec, accOK, timeOK, verdict, before, after:state.level };
+}
+
+/* ---------- views ---------- */
+function qHTML(q){
+  if (q.k === "v"){
+    return `<div class="vq" id="vq"><span class="row">${q.a}</span><span class="row"><span class="op">${q.op==="+"?"+":"−"}</span>${q.b}</span><div class="line"></div><span class="ans cur" id="ans">${cur}</span></div>`;
+  }
+  return `<div class="word">${q.text}</div><div class="wans cur" id="wans">${cur}</div>`;
+}
+function keysHTML(){
+  const b = (k,l,c="") => `<button class="k ${c}" data-k="${k}">${l}</button>`;
+  return `<div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>b(n,n)).join("")}${b("del","⌫","del")}${b(0,0)}${b("go","Next ➜","go")}</div>`;
+}
+function render(){
+  const d = dayRec(), total = state.settings.sheets, done = d.sheets.length;
+  let h = "";
+  if (screen === "home"){
+    const isDone = d.done || done >= total;
+    h += `<div class="top"><span class="pill">⭐ Step ${state.level}</span><button class="gear" id="gear" aria-label="Parent area (hold)">⚙︎</button></div>`;
+    h += `<div class="hero"><div style="font-size:72px">${isDone?"🎉":"🧮"}</div><h1>${isDone?"All done today!":"Today's maths"}</h1>`;
+    h += `<p>${isDone?"Brilliant work. See you tomorrow!":`Sheet ${Math.min(done+1,total)} of ${total}`}</p></div>`;
+    h += `<div class="dots">${Array.from({length:total},(_,i)=>`<div class="dot ${i<done?"on":""}">${i<done?"★":""}</div>`).join("")}</div>`;
+    if (isDone && d.result){
+      h += `<div class="card"><div style="font-size:22px;font-weight:800">Correct first time: ${d.result.acc}%</div><p class="note" style="font-size:17px">Time: ${fmtT(d.result.sec)}</p></div>`;
+    } else {
+      h += `<button class="big" data-act="start">${done?"Continue":"Start"} ▶</button>`;
+    }
+  }
+  else if (screen === "sheet"){
+    const q = curQ();
+    const prog = S.phase==="main" ? S.i/S.qs.length : 1;
+    h += `<div class="top"><span class="pill">Sheet ${S.num}/${total}</span><div class="bar"><i style="width:${Math.round(prog*100)}%"></i></div><span class="pill" id="tm">${S.phase==="main"?fmtT(Math.round((Date.now()-S.t0)/1000)):"✏️"}</span></div>`;
+    h += `<div style="text-align:center;margin-top:6px;color:#7b7a9e;font-weight:700">${S.phase==="main"?`Question ${S.i+1} of ${S.qs.length}`:`Let's fix this one (${S.fix.length} left)`}</div>`;
+    h += `<div class="card" id="card">${qHTML(q)}</div>${keysHTML()}`;
+  }
+  else if (screen === "fixintro"){
+    const c = S.first.filter(Boolean).length;
+    h += `<div class="msg"><div class="emoji">💪</div><h2>${c} of ${S.qs.length} right!</h2><p>Let's have another go at ${S.fix.length} ${S.fix.length===1?"question":"questions"}.</p><button class="big" data-act="fix">Fix them ▶</button></div>`;
+  }
+  else if (screen === "sheetdone"){
+    const c = S.first.filter(Boolean).length, perfect = c === S.qs.length;
+    const allDone = d.sheets.length >= total;
+    h += `<div class="msg"><div class="emoji">${perfect?"🌟":"👏"}</div><h2>${perfect?"Perfect sheet!":"Sheet finished!"}</h2><p>${c} of ${S.qs.length} correct first time · ${fmtT(S.sec)}</p>`;
+    h += allDone ? `<button class="big green" data-act="daydone">Finish today ▶</button>` : `<button class="big green" data-act="start">Next sheet ▶</button><button class="small" style="margin-top:14px" data-act="home">Stop for now</button>`;
+    h += `</div>`;
+  }
+  else if (screen === "daydone"){
+    const r = d.result || {};
+    let title = "Great work today!", sub = "";
+    if (r.verdict === "up"){ title = "Level up! 🚀"; sub = `New step: ${LEVELS[r.after]}`; }
+    else if (r.verdict === "down"){ title = "Let's practise a bit more"; sub = `Going back to: ${LEVELS[r.after]}`; }
+    else sub = "Keep going. You're getting better every day.";
+    h += `<div class="msg"><div class="emoji">${r.verdict==="up"?"🏆":"🎉"}</div><h2>${title}</h2><p>${sub}</p>`;
+    h += `<div class="card"><div style="font-size:22px;font-weight:800">${r.acc}% right first time</div><p class="note" style="font-size:17px">Total time ${fmtT(r.sec||0)}</p></div>`;
+    h += `<button class="big" data-act="home">Done</button></div>`;
+  }
+  else if (screen === "parent"){
+    const s = state.settings;
+    const keys = Object.keys(state.days).sort().reverse().slice(0,14);
+    const rows = keys.map(k => { const x = state.days[k], st = dayStats(x);
+      const v = x.result ? (x.result.verdict==="up"?'<span class="good">▲ up</span>':x.result.verdict==="down"?'<span class="bad">▼ down</span>':"–") : "in progress";
+      return `<tr><td>${k.slice(5)}</td><td>${x.level||"?"}</td><td>${st.n}</td><td>${st.t?Math.round(st.acc*100)+"%":"–"}</td><td>${st.n?fmtT(st.sec):"–"}</td><td>${v}</td></tr>`; }).join("");
+    h += `<div class="top"><button class="small" data-act="home">← Back</button><b>Parent area</b><span></span></div>`;
+    h += `<div class="panel"><h3>Level</h3><label>Current step<select id="lv">${LEVELS.slice(1).map((n,i)=>`<option value="${i+1}" ${state.level===i+1?"selected":""}>${i+1}. ${n}</option>`).join("")}</select></label>
+      <p class="note">Moves up after ${s.promoteDays} days in a row at ≥${s.accPct}% right first time and within the target time. Moves down after ${s.demoteDays} days in a row under 80%. Up streak: ${state.up}, down streak: ${state.down}.</p></div>`;
+    h += `<div class="panel"><h3>Settings</h3>
+      <label>Questions per sheet<input type="number" id="s_q" min="3" max="30" value="${s.q}"></label>
+      <label>Sheets per day<input type="number" id="s_sheets" min="1" max="20" value="${s.sheets}"></label>
+      <label>Target minutes per sheet<input type="number" id="s_targetMin" min="1" max="15" value="${s.targetMin}"></label>
+      <label>Accuracy needed to level up (%)<input type="number" id="s_accPct" min="70" max="100" value="${s.accPct}"></label>
+      <label>Good days in a row to level up<input type="number" id="s_promoteDays" min="1" max="7" value="${s.promoteDays}"></label>
+      <div class="row2"><button class="small" data-act="savesettings">Save settings</button></div></div>`;
+    h += `<div class="panel"><h3>Last 14 days</h3>${keys.length?`<table><tr><th>Day</th><th>Step</th><th>Sheets</th><th>Right</th><th>Time</th><th></th></tr>${rows}</table>`:'<p class="note">No days yet.</p>'}</div>`;
+    h += `<div class="panel"><h3>Backup</h3><p class="note">${syncNote}</p><textarea id="bk" readonly></textarea><div class="row2"><button class="small" data-act="copy">Copy backup</button><button class="small" data-act="import">Restore from pasted text</button></div><p class="note" id="bkmsg"></p></div>`;
+    h += `<div class="panel"><div class="row2"><button class="small danger" data-act="resettoday">Restart today's sheets</button></div></div>`;
+  }
+  $app.innerHTML = h;
+  if (screen === "parent"){ const bk = document.getElementById("bk"); if (bk) bk.value = JSON.stringify(state); }
+  const g = document.getElementById("gear");
+  if (g){
+    let to = null;
+    const start = e => { e.preventDefault(); to = setTimeout(()=>{ screen = "parent"; render(); }, 1200); };
+    const stop = () => { clearTimeout(to); };
+    g.addEventListener("pointerdown", start);
+    ["pointerup","pointerleave","pointercancel"].forEach(ev => g.addEventListener(ev, stop));
+  }
+  if (screen === "sheet") setAns();
+}
+
+/* ---------- events ---------- */
+$app.addEventListener("click", e => {
+  const kb = e.target.closest("[data-k]");
+  if (kb){ press(kb.dataset.k); return; }
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const a = b.dataset.act;
+  if (a === "start"){ startSheet(); }
+  else if (a === "fix"){ screen = "sheet"; cur = ""; render(); }
+  else if (a === "home"){ stopTimer(); screen = "home"; render(); }
+  else if (a === "daydone"){ screen = "daydone"; render(); }
+  else if (a === "savesettings"){
+    const g = id => +document.getElementById(id).value;
+    const s = state.settings;
+    s.q = clamp(g("s_q")||8,3,30); s.sheets = clamp(g("s_sheets")||10,1,20);
+    s.targetMin = clamp(g("s_targetMin")||3,1,15); s.accPct = clamp(g("s_accPct")||95,70,100);
+    s.promoteDays = clamp(g("s_promoteDays")||2,1,7);
+    state.level = clamp(+document.getElementById("lv").value||state.level,1,MAXL);
+    state.up = 0; state.down = 0;
+    save(); render();
+  }
+  else if (a === "copy"){
+    const m = document.getElementById("bkmsg"), bk = document.getElementById("bk");
+    bk.select();
+    try { navigator.clipboard.writeText(bk.value).then(()=>{ m.textContent = "Copied."; }, ()=>{ m.textContent = "Select the text above and copy it."; }); }
+    catch(err){ m.textContent = "Select the text above and copy it."; }
+  }
+  else if (a === "import"){
+    const m = document.getElementById("bkmsg"), bk = document.getElementById("bk");
+    bk.removeAttribute("readonly");
+    if (!bk.dataset.armed){ bk.dataset.armed = "1"; bk.value = ""; m.textContent = "Paste your backup text above, then tap Restore again."; bk.focus(); return; }
+    try { const r = JSON.parse(bk.value); if (!r || !r.days) throw 0; state = normalize(r); save(); screen = "parent"; render(); }
+    catch(err){ m.textContent = "That doesn't look like a backup."; }
+  }
+  else if (a === "resettoday"){
+    delete state.days[todayStr()]; save(); screen = "home"; render();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (screen !== "sheet") return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === "Backspace") press("del");
+  else if (e.key === "Enter") press("go");
+});
+
+render();
+</script>
+</body>
+</html>
